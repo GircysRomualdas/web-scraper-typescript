@@ -1,0 +1,25 @@
+{
+  "name": "web-scraper-typescript",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "tsx ./src/index.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GircysRomualdas/web-scraper-typescript.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/GircysRomualdas/web-scraper-typescript/issues"
+  },
+  "homepage": "https://github.com/GircysRomualdas/web-scraper-typescript#readme",
+  "description": "",
+  "devDependencies": {
+    "@types/node": "^25.0.9",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}
