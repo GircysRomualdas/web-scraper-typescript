@@ -1,9 +1,9 @@
 import pLimit from "p-limit";
-import { normalizeURL, getURLsFromHTML } from "./crawl";
+import { normalizeURL, getURLsFromHTML, extractPageData, ExtractedPageData } from "./crawl";
 
 class ConcurrentCrawler {
     private baseURL: string;
-    private pages: Record<string, number>;
+    private pages: Record<string, ExtractedPageData>;
     private limit: <T>(fn: () => Promise<T>) => Promise<T>;
     private maxPages: number;
     private shouldStop = false;
@@ -21,21 +21,14 @@ class ConcurrentCrawler {
     private addPageVisit(normalizedURL: string): boolean {
         if (this.shouldStop) return false;
 
-        if (this.pages[normalizedURL]) {
-        this.pages[normalizedURL]++;
-        } else {
-        this.pages[normalizedURL] = 1;
-        }
-
         if (this.visited.has(normalizedURL)) {
-        return false;
+            return false;
         }
 
         if (this.visited.size >= this.maxPages) {
-        this.shouldStop = true;
-        console.log("Reached maximum number of pages to crawl.");
-        this.abortController.abort();
-        return false;
+            this.shouldStop = true;
+            console.log("Reached maximum number of pages to crawl.");
+            return false;
         }
 
         this.visited.add(normalizedURL);
@@ -74,8 +67,7 @@ class ConcurrentCrawler {
 
         if (base.hostname !== current.hostname) return;
         
-        const normalizedCurrentURL = normalizeURL(currentURL);
-        if (!this.addPageVisit(normalizedCurrentURL)) return;
+        const normalizedURL = normalizeURL(currentURL);
 
         console.log(`crawling ${currentURL}`);
         let html = "";
@@ -85,12 +77,20 @@ class ConcurrentCrawler {
             return;
         }
 
-
-        const nextURLs = getURLsFromHTML(html, currentURL);
+        const data = extractPageData(html, currentURL);
+        this.pages[normalizedURL] = data;
         
         const crawlPromises: Promise<void>[] = [];
-        for (const nextURL of nextURLs) {
+        for (const nextURL of data.outgoing_links) {
             if (this.shouldStop) break;
+
+            const base = new URL(this.baseURL);
+            const current = new URL(nextURL);
+
+            if (base.hostname !== current.hostname) continue;
+
+            const normalized = normalizeURL(nextURL);
+            if (!this.addPageVisit(normalized)) continue;
 
             const task = this.crawlPage(nextURL);
             this.allTasks.add(task);
@@ -98,10 +98,16 @@ class ConcurrentCrawler {
             crawlPromises.push(task);
         }
 
+
         await Promise.all(crawlPromises);
     }
 
-    async crawl(): Promise<Record<string, number>> {
+    async crawl(): Promise<Record<string, ExtractedPageData>> {
+        const normalizedRoot = normalizeURL(this.baseURL);
+        if (!this.addPageVisit(normalizedRoot)) {
+            return this.pages;
+        }
+
         const rootTask = this.crawlPage(this.baseURL);
         this.allTasks.add(rootTask);
 
@@ -112,6 +118,7 @@ class ConcurrentCrawler {
         }
 
         await Promise.allSettled(Array.from(this.allTasks));
+
         return this.pages;
     }
 }
@@ -120,7 +127,7 @@ export async function crawlSiteAsync(
     baseURL: string, 
     maxConcurrency: number,
     maxPages: number,
-): Promise<Record<string, number>> {
+): Promise<Record<string, ExtractedPageData>> {
     const crawler = new ConcurrentCrawler(baseURL, maxConcurrency, maxPages);
     return await crawler.crawl();
 }

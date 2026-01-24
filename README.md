@@ -43,59 +43,32 @@ npm run start "https://crawler-test.com/" 3 25
 
 Output:
 ```
-starting crawl of: https://crawler-test.com/...
-crawling https://crawler-test.com/
-crawling https://crawler-test.com/mobile/separate_desktop
-crawling https://crawler-test.com/mobile/desktop_with_AMP_as_mobile
-crawling https://crawler-test.com/mobile/separate_desktop_with_different_h1
-crawling https://crawler-test.com/mobile/separate_desktop_with_different_title
-crawling https://crawler-test.com/mobile/separate_desktop_with_different_wordcount
-crawling https://crawler-test.com/mobile/separate_desktop_with_different_links_in
-crawling https://crawler-test.com/mobile/separate_desktop_with_different_links_out
-crawling https://crawler-test.com/mobile/separate_desktop_with_mobile_not_subdomain
-crawling https://crawler-test.com/mobile/desktop_with_self_canonical_mobile_and_amp
-crawling https://crawler-test.com/mobile/separate_mobile_with_mobile_not_subdomain
-crawling https://crawler-test.com/mobile/dynamic
-crawling https://crawler-test.com/mobile/responsive
-crawling https://crawler-test.com/mobile/no_mobile_configuration
-crawling https://crawler-test.com/mobile/other_desktop_that_links_to_the_same_mobile_pages
-crawling https://crawler-test.com/mobile/amp_with_separate_mobile
-crawling https://crawler-test.com/mobile/responsive_with_amp
-crawling https://crawler-test.com/mobile/amp_with_responsive
-crawling https://crawler-test.com/mobile/no_mobile_with_amp
-crawling https://crawler-test.com/mobile/amp_with_no_mobile
-crawling https://crawler-test.com/mobile/amp_no_references
-crawling https://crawler-test.com/mobile/amp_as_desktop_amp_and_mobile
-crawling https://crawler-test.com/mobile/separate_amp_with_self_canonical
-crawling https://crawler-test.com/mobile/separate_desktop_irregular_media
-crawling https://crawler-test.com/mobile/separate_desktop_response_header_alt
+starting crawl of: https://blog.boot.dev/...
+crawling https://blog.boot.dev/
+crawling https://blog.boot.dev/news/bootdev-beat-2026-01/
+crawling https://blog.boot.dev/news/bootdev-beat-2025-12/
+crawling https://blog.boot.dev/jobs/supply-demand-broken-programming-education/
+crawling https://blog.boot.dev/news/bootdev-beat-2025-11/
+crawling https://blog.boot.dev/education/vibe-coding-hell/
+crawling https://blog.boot.dev/news/bootdev-beat-2025-10/
+crawling https://blog.boot.dev/news/bootdev-beat-2025-09/
+crawling https://blog.boot.dev/create-a-course/
+crawling https://blog.boot.dev/news/training-grounds-launch/
+crawling https://blog.boot.dev/news/bootdev-beat-2025-08/
+crawling https://blog.boot.dev/news/hackathon-2025/
+crawling https://blog.boot.dev/news/bootdev-beat-2025-07/
+crawling https://blog.boot.dev/news/bootdev-beat-2025-06/
+crawling https://blog.boot.dev/education/is-boot-dev-free/
+crawling https://blog.boot.dev/news/bootdev-beat-2025-05/
+crawling https://blog.boot.dev/news/bootdev-beat-2025-04/
+crawling https://blog.boot.dev/news/bootdev-beat-2025-03/
+crawling https://blog.boot.dev/news/bootdev-beat-2025-02/
+crawling https://blog.boot.dev/computer-science/18-months-with-gpt-4/
+crawling https://blog.boot.dev/news/bootdev-beat-2025-01/
+crawling https://blog.boot.dev/tutorials/python/lists/
+crawling https://blog.boot.dev/tutorials/python/loops/
+crawling https://blog.boot.dev/tutorials/python/functions/
+crawling https://blog.boot.dev/tutorials/python/variables/
 Reached maximum number of pages to crawl.
-{
-  'crawler-test.com': 2,
-  'crawler-test.com/mobile/separate_desktop': 1,
-  'crawler-test.com/mobile/desktop_with_AMP_as_mobile': 1,
-  'crawler-test.com/mobile/separate_desktop_with_different_h1': 1,
-  'crawler-test.com/mobile/separate_desktop_with_different_title': 1,
-  'crawler-test.com/mobile/separate_desktop_with_different_wordcount': 1,
-  'crawler-test.com/mobile/separate_desktop_with_different_links_in': 1,
-  'crawler-test.com/mobile/separate_desktop_with_different_links_out': 1,
-  'crawler-test.com/mobile/separate_desktop_with_mobile_not_subdomain': 1,
-  'crawler-test.com/mobile/desktop_with_self_canonical_mobile_and_amp': 1,
-  'crawler-test.com/mobile/separate_mobile_with_mobile_not_subdomain': 1,
-  'crawler-test.com/mobile/dynamic': 1,
-  'crawler-test.com/mobile/responsive': 1,
-  'crawler-test.com/mobile/no_mobile_configuration': 1,
-  'crawler-test.com/mobile/other_desktop_that_links_to_the_same_mobile_pages': 1,
-  'crawler-test.com/mobile/amp_with_separate_mobile': 1,
-  'crawler-test.com/mobile/responsive_with_amp': 1,
-  'crawler-test.com/mobile/amp_with_responsive': 1,
-  'crawler-test.com/mobile/no_mobile_with_amp': 1,
-  'crawler-test.com/mobile/amp_with_no_mobile': 1,
-  'crawler-test.com/mobile/amp_no_references': 1,
-  'crawler-test.com/mobile/amp_as_desktop_amp_and_mobile': 1,
-  'crawler-test.com/mobile/separate_amp_with_self_canonical': 1,
-  'crawler-test.com/mobile/separate_desktop_irregular_media': 1,
-  'crawler-test.com/mobile/separate_desktop_response_header_alt': 1,
-  'crawler-test.com/description_tags/description_with_whitespace': 1
-}
+Report written to /home/romas/workspace/web-scraper-typescript/report.csv
 ```

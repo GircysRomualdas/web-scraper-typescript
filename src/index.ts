@@ -1,4 +1,5 @@
 import { crawlSiteAsync } from "./concurrentCrawler";
+import { writeCSVReport } from "./report";
 
 async function main() {
   try {
@@ -12,8 +13,8 @@ async function main() {
     const maxPages = Number(process.argv[4]);
     console.log(`starting crawl of: ${baseURL}...`);
 
-    const pages = await crawlSiteAsync(baseURL, maxConcurrency, maxPages);
-    console.log(pages);
+    const pagesData = await crawlSiteAsync(baseURL, maxConcurrency, maxPages);
+    writeCSVReport(pagesData);
 
   } catch (err) {
     console.error(err);
