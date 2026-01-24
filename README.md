@@ -27,119 +27,75 @@ npm install
 
 ### Run web scraper:
 ```bash
-npm run start <url> <max_concurrency>
+npm run start <url> <max_concurrency> <max_pages>
 ```
 
 - `<url>` - The website address where the crawler begins its search.
 - `<max_concurrency>` - Maximum number of concurrent requests.
+- `<max_pages>` - Maximum number of pages to crawl.
 
 
 #### Example
 ```bash
-npm run start "https://blog.boot.dev/" 3
+npm run start "https://crawler-test.com/" 3 25
 ```
 
 
 Output:
 ```
-starting crawl of: https://wagslane.dev...
-crawling https://wagslane.dev
-crawling https://wagslane.dev
-crawling https://wagslane.dev/tags/
-crawling https://wagslane.dev/tags/
-crawling https://wagslane.dev/about/
-crawling https://wagslane.dev/about/
-crawling https://wagslane.dev/index.xml
-crawling https://wagslane.dev/index.xml
-Got non-HTML response: application/xml
-crawling https://wagslane.dev/tags/business/
-crawling https://wagslane.dev/tags/business/
-crawling https://wagslane.dev/posts/dark-patterns/
-crawling https://wagslane.dev/posts/dark-patterns/
-crawling https://wagslane.dev/posts/things-i-dont-want-to-do-to-grow-business/
-crawling https://wagslane.dev/posts/things-i-dont-want-to-do-to-grow-business/
-crawling https://wagslane.dev/tags/clean-code/
-crawling https://wagslane.dev/tags/clean-code/
-crawling https://wagslane.dev/posts/zen-of-proverbs/
-crawling https://wagslane.dev/posts/zen-of-proverbs/
-crawling https://wagslane.dev/posts/func-y-json-api/
-crawling https://wagslane.dev/posts/func-y-json-api/
-crawling https://wagslane.dev/posts/keep-your-data-raw-at-rest/
-crawling https://wagslane.dev/posts/keep-your-data-raw-at-rest/
-crawling https://wagslane.dev/posts/continuous-deployments-arent-continuous-disruptions/
-crawling https://wagslane.dev/posts/continuous-deployments-arent-continuous-disruptions/
-crawling https://wagslane.dev/posts/optimize-for-simplicit-first/
-crawling https://wagslane.dev/posts/optimize-for-simplicit-first/
-crawling https://wagslane.dev/tags/devops/
-crawling https://wagslane.dev/tags/devops/
-crawling https://wagslane.dev/posts/no-one-does-devops/
-crawling https://wagslane.dev/posts/no-one-does-devops/
-crawling https://wagslane.dev/posts/leave-scrum-to-rugby
-crawling https://wagslane.dev/posts/leave-scrum-to-rugby
-crawling https://wagslane.dev/posts/managers-that-cant-code/
-crawling https://wagslane.dev/posts/managers-that-cant-code/
-crawling https://wagslane.dev/posts/kanban-vs-scrum/
-crawling https://wagslane.dev/posts/kanban-vs-scrum/
-crawling https://wagslane.dev/tags/education/
-crawling https://wagslane.dev/tags/education/
-crawling https://wagslane.dev/posts/college-a-solution-in-search-of-a-problem/
-crawling https://wagslane.dev/posts/college-a-solution-in-search-of-a-problem/
-crawling https://wagslane.dev/tags/golang/
-crawling https://wagslane.dev/tags/golang/
-crawling https://wagslane.dev/posts/guard-keyword-error-handling-golang/
-crawling https://wagslane.dev/posts/guard-keyword-error-handling-golang/
-crawling https://wagslane.dev/posts/gos-major-version-handling/
-crawling https://wagslane.dev/posts/gos-major-version-handling/
-crawling https://wagslane.dev/posts/go-struct-ordering/
-crawling https://wagslane.dev/posts/go-struct-ordering/
-crawling https://wagslane.dev/tags/management/
-crawling https://wagslane.dev/tags/management/
-crawling https://wagslane.dev/tags/philosophy/
-crawling https://wagslane.dev/tags/philosophy/
-crawling https://wagslane.dev/posts/what-a-crazy-religion/
-crawling https://wagslane.dev/posts/what-a-crazy-religion/
-crawling https://wagslane.dev/posts/a-case-against-a-case-for-the-book-of-mormon/
-crawling https://wagslane.dev/posts/a-case-against-a-case-for-the-book-of-mormon/
-crawling https://wagslane.dev/tags/writing/
-crawling https://wagslane.dev/tags/writing/
-crawling https://wagslane.dev/posts/seo-is-a-scam-job/
-crawling https://wagslane.dev/posts/seo-is-a-scam-job/
-crawling https://wagslane.dev/posts/collapsing-quality-of-devto/
-crawling https://wagslane.dev/posts/collapsing-quality-of-devto/
-crawling https://wagslane.dev/posts/developers-learn-to-say-no/
-crawling https://wagslane.dev/posts/developers-learn-to-say-no/
+starting crawl of: https://crawler-test.com/...
+crawling https://crawler-test.com/
+crawling https://crawler-test.com/mobile/separate_desktop
+crawling https://crawler-test.com/mobile/desktop_with_AMP_as_mobile
+crawling https://crawler-test.com/mobile/separate_desktop_with_different_h1
+crawling https://crawler-test.com/mobile/separate_desktop_with_different_title
+crawling https://crawler-test.com/mobile/separate_desktop_with_different_wordcount
+crawling https://crawler-test.com/mobile/separate_desktop_with_different_links_in
+crawling https://crawler-test.com/mobile/separate_desktop_with_different_links_out
+crawling https://crawler-test.com/mobile/separate_desktop_with_mobile_not_subdomain
+crawling https://crawler-test.com/mobile/desktop_with_self_canonical_mobile_and_amp
+crawling https://crawler-test.com/mobile/separate_mobile_with_mobile_not_subdomain
+crawling https://crawler-test.com/mobile/dynamic
+crawling https://crawler-test.com/mobile/responsive
+crawling https://crawler-test.com/mobile/no_mobile_configuration
+crawling https://crawler-test.com/mobile/other_desktop_that_links_to_the_same_mobile_pages
+crawling https://crawler-test.com/mobile/amp_with_separate_mobile
+crawling https://crawler-test.com/mobile/responsive_with_amp
+crawling https://crawler-test.com/mobile/amp_with_responsive
+crawling https://crawler-test.com/mobile/no_mobile_with_amp
+crawling https://crawler-test.com/mobile/amp_with_no_mobile
+crawling https://crawler-test.com/mobile/amp_no_references
+crawling https://crawler-test.com/mobile/amp_as_desktop_amp_and_mobile
+crawling https://crawler-test.com/mobile/separate_amp_with_self_canonical
+crawling https://crawler-test.com/mobile/separate_desktop_irregular_media
+crawling https://crawler-test.com/mobile/separate_desktop_response_header_alt
+Reached maximum number of pages to crawl.
 {
-  'wagslane.dev': 63,
-  'wagslane.dev/tags': 62,
-  'wagslane.dev/about': 62,
-  'wagslane.dev/index.xml': 62,
-  'wagslane.dev/tags/business': 1,
-  'wagslane.dev/posts/dark-patterns': 2,
-  'wagslane.dev/posts/things-i-dont-want-to-do-to-grow-business': 2,
-  'wagslane.dev/tags/clean-code': 1,
-  'wagslane.dev/posts/zen-of-proverbs': 2,
-  'wagslane.dev/posts/func-y-json-api': 2,
-  'wagslane.dev/posts/keep-your-data-raw-at-rest': 2,
-  'wagslane.dev/posts/continuous-deployments-arent-continuous-disruptions': 3,
-  'wagslane.dev/posts/optimize-for-simplicit-first': 2,
-  'wagslane.dev/tags/devops': 1,
-  'wagslane.dev/posts/no-one-does-devops': 2,
-  'wagslane.dev/posts/leave-scrum-to-rugby': 5,
-  'wagslane.dev/posts/managers-that-cant-code': 4,
-  'wagslane.dev/posts/kanban-vs-scrum': 4,
-  'wagslane.dev/tags/education': 1,
-  'wagslane.dev/posts/college-a-solution-in-search-of-a-problem': 2,
-  'wagslane.dev/tags/golang': 1,
-  'wagslane.dev/posts/guard-keyword-error-handling-golang': 2,
-  'wagslane.dev/posts/gos-major-version-handling': 2,
-  'wagslane.dev/posts/go-struct-ordering': 2,
-  'wagslane.dev/tags/management': 1,
-  'wagslane.dev/tags/philosophy': 1,
-  'wagslane.dev/posts/what-a-crazy-religion': 2,
-  'wagslane.dev/posts/a-case-against-a-case-for-the-book-of-mormon': 2,
-  'wagslane.dev/tags/writing': 1,
-  'wagslane.dev/posts/seo-is-a-scam-job': 2,
-  'wagslane.dev/posts/collapsing-quality-of-devto': 2,
-  'wagslane.dev/posts/developers-learn-to-say-no': 1
+  'crawler-test.com': 2,
+  'crawler-test.com/mobile/separate_desktop': 1,
+  'crawler-test.com/mobile/desktop_with_AMP_as_mobile': 1,
+  'crawler-test.com/mobile/separate_desktop_with_different_h1': 1,
+  'crawler-test.com/mobile/separate_desktop_with_different_title': 1,
+  'crawler-test.com/mobile/separate_desktop_with_different_wordcount': 1,
+  'crawler-test.com/mobile/separate_desktop_with_different_links_in': 1,
+  'crawler-test.com/mobile/separate_desktop_with_different_links_out': 1,
+  'crawler-test.com/mobile/separate_desktop_with_mobile_not_subdomain': 1,
+  'crawler-test.com/mobile/desktop_with_self_canonical_mobile_and_amp': 1,
+  'crawler-test.com/mobile/separate_mobile_with_mobile_not_subdomain': 1,
+  'crawler-test.com/mobile/dynamic': 1,
+  'crawler-test.com/mobile/responsive': 1,
+  'crawler-test.com/mobile/no_mobile_configuration': 1,
+  'crawler-test.com/mobile/other_desktop_that_links_to_the_same_mobile_pages': 1,
+  'crawler-test.com/mobile/amp_with_separate_mobile': 1,
+  'crawler-test.com/mobile/responsive_with_amp': 1,
+  'crawler-test.com/mobile/amp_with_responsive': 1,
+  'crawler-test.com/mobile/no_mobile_with_amp': 1,
+  'crawler-test.com/mobile/amp_with_no_mobile': 1,
+  'crawler-test.com/mobile/amp_no_references': 1,
+  'crawler-test.com/mobile/amp_as_desktop_amp_and_mobile': 1,
+  'crawler-test.com/mobile/separate_amp_with_self_canonical': 1,
+  'crawler-test.com/mobile/separate_desktop_irregular_media': 1,
+  'crawler-test.com/mobile/separate_desktop_response_header_alt': 1,
+  'crawler-test.com/description_tags/description_with_whitespace': 1
 }
 ```
