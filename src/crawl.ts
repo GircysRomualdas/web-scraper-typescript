@@ -98,26 +98,62 @@ export function extractPageData(
   };
 }
 
-export async function getHTML(url: string): string {
+async function getHTML(url: string): Promise<string> {
+  console.log(`crawling ${url}`);
+
   const res = await fetch(url, {
-    method: "GET",
-    headers: {
-      "User-Agent": "BootCrawler/1.0",
-    },
+    headers: { "User-Agent": "BootCrawler/1.0" },
   });
 
-  if (!res.ok) {
-    throw new Error(`Got Network error: ${(err as Error).message}`);
-  }
 
   if (res.status > 399) {
-    throw new Error(`failed to fetch from ${url} status code ${res.status}`);
+    console.log(`Got HTTP error: ${res.status} ${res.statusText}`);
+    return "";
   }
 
   const contentType = res.headers.get("content-type") || "";
   if (!contentType.includes("text/html")) {
-    throw new Error(`failed to fetch from ${url}: content type not HTML`);
+    console.log(`Got non-HTML response: ${contentType}`);
+    return "";
   }
 
   return res.text();
+}
+
+export async function crawlPage(
+  baseURL: string, 
+  currentURL: string = baseURL, 
+  pages: Record<string, number> = {}
+): Promise<Record<string, number>> {
+  const base = new URL(baseURL);
+  const current = new URL(currentURL);
+
+  if (base.hostname !== current.hostname) {
+    return pages;
+  }
+  
+  const normalizedCurrent = normalizeURL(currentURL);
+
+  if (normalizedCurrent in pages) {
+    pages[normalizedCurrent] += 1;
+    return pages;
+  }
+  pages[normalizedCurrent] = 1;
+
+  console.log(`crawling ${currentURL}`);
+  let html = "";
+  try {
+    html = await getHTML(currentURL);
+  } catch (err) {
+    console.log(`${err}`);
+    return pages;
+  }
+
+
+  const nextURLs = getURLsFromHTML(html, currentURL);
+  for (const nextURL of nextURLs) {
+    pages = await crawlPage(baseURL, nextURL, pages);
+  }
+
+  return pages;
 }

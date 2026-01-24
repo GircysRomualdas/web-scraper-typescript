@@ -1,4 +1,4 @@
-import { getHTML } from "./crawl";
+import { crawlPage } from "./crawl";
 
 async function main() {
   try {
@@ -11,8 +11,11 @@ async function main() {
       process.exit(1);
     }
     const baseURL = process.argv[2];
-    const html = await getHTML(baseURL);
-    console.log(html);
+    console.log(`starting crawl of: ${baseURL}...`);
+
+    const pages = await crawlPage(baseURL);
+    console.log(pages);
+    
   } catch (err) {
     console.error(err);
     process.exit(1);
