@@ -27,15 +27,16 @@ npm install
 
 ### Run web scraper:
 ```bash
-npm run start <url>
+npm run start <url> <max_concurrency>
 ```
 
 - `<url>` - The website address where the crawler begins its search.
+- `<max_concurrency>` - Maximum number of concurrent requests.
 
 
 #### Example
 ```bash
-npm run start https://wagslane.dev
+npm run start "https://blog.boot.dev/" 3
 ```
 
 
