@@ -97,3 +97,27 @@ export function extractPageData(
     image_urls: getImagesFromHTML(html, pageURL),
   };
 }
+
+export async function getHTML(url: string): string {
+  const res = await fetch(url, {
+    method: "GET",
+    headers: {
+      "User-Agent": "BootCrawler/1.0",
+    },
+  });
+
+  if (!res.ok) {
+    throw new Error(`Got Network error: ${(err as Error).message}`);
+  }
+
+  if (res.status > 399) {
+    throw new Error(`failed to fetch from ${url} status code ${res.status}`);
+  }
+
+  const contentType = res.headers.get("content-type") || "";
+  if (!contentType.includes("text/html")) {
+    throw new Error(`failed to fetch from ${url}: content type not HTML`);
+  }
+
+  return res.text();
+}

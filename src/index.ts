@@ -1,4 +1,6 @@
-function main() {
+import { getHTML } from "./crawl";
+
+async function main() {
   try {
     if (process.argv.length < 3) {
       console.log("no website provided");
@@ -9,8 +11,8 @@ function main() {
       process.exit(1);
     }
     const baseURL = process.argv[2];
-
-    console.log(`starting crawl of: ${baseURL}...`);
+    const html = await getHTML(baseURL);
+    console.log(html);
   } catch (err) {
     console.error(err);
     process.exit(1);
